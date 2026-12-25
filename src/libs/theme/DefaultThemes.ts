@@ -78,13 +78,13 @@ export const light = {
 		info: '#2196f3',
 		warning: '#fb8c00',
 		success: '#4caf50',
-		accent: '#ffffff',
+		accent: '#000000ff',
 
 		text: '#000000',
 		textSecondary: '#000000AA',
-		background: '#fafafa',
-		backgroundSecondary: '#e8e8e8',
-		backgroundTertiary: '#e0e0e0',
+		background: '#f0f0f0ff',
+		backgroundSecondary: '#ffffffff',
+		backgroundTertiary: '#e0e0e0ff',
 
 		behaviorPack: '#ff5252',
 		resourcePack: '#0073FF',
