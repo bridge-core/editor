@@ -3,10 +3,15 @@
 	"platforms": ["macOS", "windows", "linux"],
 	"windows": ["main"],
 	"permissions": [
-        "updater:default",
-        "core:window:allow-maximize",
-        "core:window:allow-unmaximize",
-        "core:window:allow-toggle-maximize",
-        "core:window:allow-minimize"
-    ]
+		"updater:default",
+		"core:window:allow-maximize",
+		"core:window:allow-unmaximize",
+		"core:window:allow-toggle-maximize",
+		"core:window:allow-minimize",
+		"opener:default",
+		{
+			"identifier": "opener:allow-open-url",
+			"allow": [{ "url": "minecraft:*" }]
+		}
+	]
 }
