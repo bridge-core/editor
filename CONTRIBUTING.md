@@ -1,6 +1,6 @@
 Thank you for considering to contribute to **"bridge."**
 
-**Other Languages:** **English** | [日本語](./CONTRIBUTING_jp.md)
+This document is also available in: [日本語](./CONTRIBUTING_jp.md)
 
 ## Starting development
 
