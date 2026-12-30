@@ -76,6 +76,7 @@ const mdiMap: { [key: string]: string | undefined } = {
 	'mdi-puzzle': 'extension',
 	'mdi-timer': 'timer',
 	'mdi-file-image-outline': 'image',
+	'mdi-cog-outline': 'settings',
 }
 
 const props = defineProps({
