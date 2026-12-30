@@ -5,7 +5,7 @@ import Switch from '@/components/Common/Switch.vue'
 import LabeledInput from '@/components/Common/LabeledInput.vue'
 import InformativeToggle from '@/components/Common/InformativeToggle.vue'
 import Expandable from '@/components/Common/Expandable.vue'
-import Dropdown from '@/components/Common/Legacy/LegacyDropdown.vue'
+import LegacyDropdown from '@/components/Common/Legacy/LegacyDropdown.vue'
 import TextButton from '@/components/Common/TextButton.vue'
 
 import { ComputedRef, Ref, computed, onMounted, ref, watch } from 'vue'
@@ -348,7 +348,7 @@ const isMobile = useIsMobile()
 					/>
 
 					<!-- Target Version -->
-					<Dropdown class="flex-1">
+					<LegacyDropdown class="flex-1">
 						<template #main="{ expanded, toggle }">
 							<LabeledInput :label="t('windows.createProject.targetVersion.label')" :focused="expanded" class="bg-background">
 								<div class="flex items-center justify-between cursor-pointer" @click="toggle">
@@ -384,7 +384,7 @@ const isMobile = useIsMobile()
 								</div>
 							</div>
 						</template>
-					</Dropdown>
+					</LegacyDropdown>
 				</div>
 			</div>
 

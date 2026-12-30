@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ref, onMounted, ref } from 'vue'
+import { Ref, onMounted, ref, watch } from 'vue'
 
 const expanded = ref(false)
 const container: Ref<HTMLElement | null> = ref(null)
@@ -33,11 +33,19 @@ function collapse() {
 	emit('collapsed')
 }
 
-onMounted(() => {
+function updateSize() {
 	if (!container.value) return
 	if (!sizing.value) return
 
 	container.value.style.width = `${sizing.value.clientWidth}px`
+}
+
+onMounted(() => {
+	updateSize()
+})
+
+watch(expanded, (expanded) => {
+	if (expanded) updateSize()
 })
 </script>
 
