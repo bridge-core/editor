@@ -141,7 +141,7 @@ export class SchemaData implements Disposable {
 	}
 
 	private async pathUpdated(path: string | undefined) {
-		if (ProjectManager.currentProject && path === join(ProjectManager.currentProject.path, 'config.json')) return
+		if (path === join(this.project.path, 'config.json')) return
 
 		for (const [path, scriptData] of Object.entries(this.schemaScripts)) {
 			if (!this.fileSystemSchemaScripts.includes(path)) continue
@@ -160,7 +160,7 @@ export class SchemaData implements Disposable {
 		}
 	}
 
-	private async configUpdated(path: string | undefined) {
+	private async configUpdated() {
 		await this.runAllSchemaScripts()
 
 		for (const [path, scriptData] of Object.entries(this.schemaScripts)) {

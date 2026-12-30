@@ -17,6 +17,7 @@ export class ScriptTypeData implements Disposable {
 
 	public async setup() {
 		this.disposables.push(fileSystem.pathUpdated.on(this.pathUpdated.bind(this)))
+		this.disposables.push(this.project.configUpdated.on(this.configUpdated.bind(this)))
 	}
 
 	public async dispose() {
@@ -31,10 +32,7 @@ export class ScriptTypeData implements Disposable {
 			type.dispose()
 		}
 
-		if (!ProjectManager.currentProject) return
-		if (!(ProjectManager.currentProject instanceof BedrockProject)) return
-
-		const fileTypeData = ProjectManager.currentProject.fileTypeData
+		const fileTypeData = this.project.fileTypeData
 		const types = fileTypeData.fileTypes.find((type) => type.id === 'gameTest')?.types ?? []
 
 		let builtTypes: any[] = []
@@ -122,6 +120,12 @@ export class ScriptTypeData implements Disposable {
 		const manifestPath = this.project.resolvePackPath('behaviorPack', 'manifest.json')
 
 		if (path !== manifestPath) return
+
+		this.applyTypes()
+	}
+
+	private async configUpdated() {
+		console.warn('Config updated!')
 
 		this.applyTypes()
 	}
