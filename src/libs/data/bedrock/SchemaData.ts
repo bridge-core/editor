@@ -75,6 +75,7 @@ export class SchemaData implements Disposable {
 
 		this.disposables.push(this.project.indexerService.updated.on(this.indexerUpdated.bind(this)))
 		this.disposables.push(fileSystem.pathUpdated.on(this.pathUpdated.bind(this)))
+		this.disposables.push(this.project.configUpdated.on(this.configUpdated.bind(this)))
 
 		this.indexerUpdated()
 
@@ -139,7 +140,29 @@ export class SchemaData implements Disposable {
 		}
 	}
 
-	private async pathUpdated() {
+	private async pathUpdated(path: string | undefined) {
+		if (ProjectManager.currentProject && path === join(ProjectManager.currentProject.path, 'config.json')) return
+
+		for (const [path, scriptData] of Object.entries(this.schemaScripts)) {
+			if (!this.fileSystemSchemaScripts.includes(path)) continue
+
+			const result = await this.runScript(path, scriptData)
+
+			if (this.localSchemaScripts.includes(path)) continue
+
+			if (result === null) continue
+
+			this.globalSchemaScriptResults[path] = result
+		}
+
+		for (const file of this.filesToUpdate) {
+			this.updateSchemaForFile(file.path, file.fileType, file.schemaUri)
+		}
+	}
+
+	private async configUpdated(path: string | undefined) {
+		await this.runAllSchemaScripts()
+
 		for (const [path, scriptData] of Object.entries(this.schemaScripts)) {
 			if (!this.fileSystemSchemaScripts.includes(path)) continue
 

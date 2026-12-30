@@ -28,6 +28,7 @@ export class Project implements AsyncDisposable {
 	public packs: { [key: string]: string } = {}
 
 	public usingProjectOutputFolderChanged: Event<undefined> = new Event()
+	public configUpdated: Event<undefined> = new Event()
 
 	private projectOutputFolderDataKey: string = ''
 	private usingProjectOutputFolderKey: string = ''
@@ -67,6 +68,7 @@ export class Project implements AsyncDisposable {
 		}
 
 		this.disposables.push(Settings.updated.on(this.settingsChanged.bind(this)))
+		this.disposables.push(fileSystem.pathUpdated.on(this.pathUpdated.bind(this)))
 
 		await this.setupOutputFileSystem()
 
@@ -94,16 +96,16 @@ export class Project implements AsyncDisposable {
 		return join(this.path ?? '', (<any>this.config.packs)[packId], path)
 	}
 
-    public getPackFromPath(path: string | null): string | null {
-        if(!path) return null
+	public getPackFromPath(path: string | null): string | null {
+		if (!path) return null
 
-		for(const pack of Object.keys(this.packs)) {
-            const packPath = this.packs[pack]
-            
-            if(path.startsWith(packPath)) return pack
-        }
+		for (const pack of Object.keys(this.packs)) {
+			const packPath = this.packs[pack]
 
-        return null
+			if (path.startsWith(packPath)) return pack
+		}
+
+		return null
 	}
 
 	public async saveTabManagerState(state: any) {
@@ -165,5 +167,22 @@ export class Project implements AsyncDisposable {
 		if ((event as { id: string; value: unknown }).id !== 'outputFolder') return
 
 		await this.setupOutputFileSystem()
+	}
+
+	private async pathUpdated(path: string | undefined) {
+		if (path !== join(this.path, 'config.json')) return
+
+		this.config = await fileSystem.readFileJson(join(this.path, 'config.json'))
+
+		if (!this.config) throw new Error('Failed to load project config!')
+
+		for (const [packId, packPath] of Object.entries(this.config.packs)) {
+			this.packs[packId] = join(this.path, packPath)
+
+			if (await fileSystem.exists(join(this.packs[packId], 'pack_icon.png')))
+				this.icon = await fileSystem.readFileDataUrl(join(this.packs[packId], 'pack_icon.png'))
+		}
+
+		this.configUpdated.dispatch()
 	}
 }
