@@ -32,7 +32,8 @@
 		"shortDescription": "bridge",
 		"linux": {
 			"deb": {
-				"depends": []
+				"depends": [],
+				"desktopTemplate": "linux/bridge.desktop.hbs"
 			}
 		},
 		"createUpdaterArtifacts": "v1Compatible"
