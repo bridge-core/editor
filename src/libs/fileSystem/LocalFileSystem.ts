@@ -2,6 +2,7 @@ import { basename, parse, resolve, sep } from 'pathe'
 import { BaseEntry, BaseFileSystem, StreamableLike } from './BaseFileSystem'
 import { del, get, keys, set } from 'idb-keyval'
 import * as JSONC from 'jsonc-parser'
+import { Settings } from '@/libs/settings/Settings'
 
 export class LocalFileSystem extends BaseFileSystem {
 	private textEncoder = new TextEncoder()
@@ -41,7 +42,7 @@ export class LocalFileSystem extends BaseFileSystem {
 
 			return this.textDecoder.decode(new Uint8Array(content))
 		} catch (error) {
-			console.error(`Failed to read file text "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read file text "${path}"`)
 
 			throw error
 		}
@@ -75,7 +76,7 @@ export class LocalFileSystem extends BaseFileSystem {
 				reader.readAsDataURL(file)
 			})
 		} catch (error) {
-			console.error(`Failed to read file as data Url "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read file as data Url "${path}"`)
 
 			throw error
 		}

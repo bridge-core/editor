@@ -463,4 +463,16 @@ function setupDeveloperCategory() {
 		label: 'windows.settings.developer.dataDeveloperMode.name',
 		description: 'windows.settings.developer.dataDeveloperMode.description',
 	})
+
+	SettingsWindow.addItem('developer', 'logFileSystemErrors', {
+		type: 'toggle',
+		label: 'windows.settings.developer.logFileSystemErrors.name',
+		description: 'windows.settings.developer.logFileSystemErrors.description',
+	})
+
+	SettingsWindow.addItem('developer', 'logMissingTranslations', {
+		type: 'toggle',
+		label: 'windows.settings.developer.logMissingTranslations.name',
+		description: 'windows.settings.developer.logMissingTranslations.description',
+	})
 }

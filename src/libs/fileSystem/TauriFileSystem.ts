@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'pathe'
 import { listen } from '@tauri-apps/api/event'
 import { invoke } from '@tauri-apps/api/core'
 import * as JSONC from 'jsonc-parser'
+import { Settings } from '@/libs/settings/Settings'
 
 export class TauriFileSystem extends BaseFileSystem {
 	public basePath: string | null = null
@@ -35,7 +36,7 @@ export class TauriFileSystem extends BaseFileSystem {
 			//@ts-ignore
 			return (await readFile(join(this.basePath, path))).buffer
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -47,7 +48,7 @@ export class TauriFileSystem extends BaseFileSystem {
 		try {
 			return await readTextFile(join(this.basePath, path))
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -70,7 +71,7 @@ export class TauriFileSystem extends BaseFileSystem {
 				reader.readAsDataURL(new Blob([content.buffer]))
 			})
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -84,7 +85,7 @@ export class TauriFileSystem extends BaseFileSystem {
 
 			return JSONC.parse(content)
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -119,7 +120,7 @@ export class TauriFileSystem extends BaseFileSystem {
 		try {
 			await writeFile(join(this.basePath, path), new Uint8Array(writeableContent))
 		} catch (error) {
-			console.error(`Failed to write "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to write "${path}"`)
 
 			throw error
 		}
@@ -157,7 +158,7 @@ export class TauriFileSystem extends BaseFileSystem {
 		try {
 			await writeFile(join(this.basePath, path), content)
 		} catch (error) {
-			console.error(`Failed to write "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to write "${path}"`)
 
 			throw error
 		}
@@ -169,7 +170,7 @@ export class TauriFileSystem extends BaseFileSystem {
 		try {
 			await remove(join(this.basePath, path))
 		} catch (error) {
-			console.error(`Failed to remove "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to remove "${path}"`)
 
 			throw error
 		}
@@ -189,7 +190,7 @@ export class TauriFileSystem extends BaseFileSystem {
 
 			await mkdir(join(this.basePath, path))
 		} catch (error) {
-			console.error(`Failed to make directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to make directory "${path}"`)
 
 			throw error
 		}
@@ -205,7 +206,7 @@ export class TauriFileSystem extends BaseFileSystem {
 		try {
 			await mkdir(join(this.basePath, directoryPath), { recursive: true })
 		} catch (error) {
-			console.error(`Failed to ensure directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to ensure directory "${path}"`)
 
 			throw error
 		}
@@ -219,7 +220,7 @@ export class TauriFileSystem extends BaseFileSystem {
 
 			await remove(join(this.basePath, path), { recursive: true })
 		} catch (error) {
-			console.error(`Failed to remove directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to remove directory "${path}"`)
 
 			throw error
 		}
@@ -234,7 +235,7 @@ export class TauriFileSystem extends BaseFileSystem {
 					new BaseEntry(resolve('/', join(path, entry.name)), (entry.isDirectory ? 'directory' : 'file') as 'directory' | 'file')
 			)
 		} catch (error) {
-			console.error(`Failed to read directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read directory "${path}"`)
 
 			throw error
 		}

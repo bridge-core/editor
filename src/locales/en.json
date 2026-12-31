@@ -1126,6 +1126,14 @@
 				"dataDeveloperMode": {
 					"name": "Data Developer Mode",
 					"description": "Ignore the data cache and load from the built in packages"
+				},
+				"logFileSystemErrors": {
+					"name": "Log File System Errors",
+					"description": "Log additional file system error information to the browser developer console"
+				},
+				"logMissingTranslations": {
+					"name": "Log Missing Translations",
+					"description": "Log warnings for missing translations to the browser developer console"
 				}
 			},
 			"actions": {

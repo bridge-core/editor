@@ -2,6 +2,7 @@ import { basename, dirname, extname, join } from 'pathe'
 import { Event } from '@/libs/event/Event'
 import { v4 as uuid } from 'uuid'
 import { Disposable } from '../disposeable/Disposeable'
+import { Settings } from '@/libs/settings/Settings'
 
 /**
  * The Base File Systems acts as a fascade covering the platform specific implementations of the different file systems. New file systems methods should extends BaseFileSystem.
@@ -76,7 +77,7 @@ export class BaseFileSystem {
 
 			return entry
 		} catch (error) {
-			console.error(`Failed to get entry "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to get entry "${path}"`)
 
 			throw error
 		}

@@ -35,3 +35,13 @@ export function setupEditorSettings() {
 		default: false,
 	})
 }
+
+export function setupDeveloperSettings() {
+	Settings.addSetting('logFileSystemErrors', {
+		default: false,
+	})
+
+	Settings.addSetting('logMissingTranslations', {
+		default: false,
+	})
+}

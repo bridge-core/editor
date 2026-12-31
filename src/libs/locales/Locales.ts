@@ -109,13 +109,13 @@ export class LocaleManager {
 			current = current[part]
 
 			if (!current) {
-				console.warn(`[Locales] Translation key "${key}" not found`)
+				if (Settings.get('logMissingTranslations')) console.warn(`[Locales] Translation key "${key}" not found`)
 				return key
 			}
 		}
 
 		if (typeof current !== 'string') {
-			console.warn(`[Locales] Translation key "${key}" not found`)
+			if (Settings.get('logMissingTranslations')) console.warn(`[Locales] Translation key "${key}" not found`)
 			return key
 		}
 

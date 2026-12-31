@@ -1,6 +1,7 @@
 import { basename, parse, resolve, sep } from 'pathe'
 import { BaseEntry, BaseFileSystem, StreamableLike } from './BaseFileSystem'
 import * as JSONC from 'jsonc-parser'
+import { Settings } from '@/libs/settings/Settings'
 
 export class MemoryFileSystem extends BaseFileSystem {
 	private textEncoder = new TextEncoder()
@@ -42,7 +43,7 @@ export class MemoryFileSystem extends BaseFileSystem {
 
 			return this.textDecoder.decode(new Uint8Array(content as ArrayBuffer))
 		} catch (error) {
-			console.error(`Failed to read file text "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read file text "${path}"`)
 
 			throw error
 		}
@@ -78,7 +79,7 @@ export class MemoryFileSystem extends BaseFileSystem {
 				reader.readAsDataURL(file)
 			})
 		} catch (error) {
-			console.error(`Failed to read file as data Url "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read file as data Url "${path}"`)
 
 			throw error
 		}

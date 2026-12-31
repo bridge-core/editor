@@ -5,6 +5,7 @@ import { md5 } from 'js-md5'
 import { Event } from '@/libs/event/Event'
 import { Disposable } from '@/libs/disposeable/Disposeable'
 import * as JSONC from 'jsonc-parser'
+import { Settings } from '@/libs/settings/Settings'
 
 export class PWAFileSystem extends BaseFileSystem implements Disposable {
 	public baseHandle: FileSystemDirectoryHandle | null = null
@@ -78,7 +79,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 				reader.readAsArrayBuffer(file)
 			})
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -112,7 +113,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 
 			return result
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -138,7 +139,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 				reader.readAsText(file)
 			})
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -164,7 +165,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 				reader.readAsDataURL(file)
 			})
 		} catch (error) {
-			console.error(`Failed to read "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read "${path}"`)
 
 			throw error
 		}
@@ -187,7 +188,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 			await writable.write(content)
 			await writable.close()
 		} catch (error) {
-			console.error(`Failed to write "${path}"`, error)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to write "${path}"`, error)
 		}
 	}
 
@@ -233,7 +234,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 			await Promise.all(writePromises)
 			await writable.close()
 		} catch (error) {
-			console.error(`Failed to write "${path}"`, error)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to write "${path}"`, error)
 		}
 	}
 
@@ -247,7 +248,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 
 			await baseHandle.removeEntry(basename(path))
 		} catch (error) {
-			console.error(`Failed to remove "${path}"`, error)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to remove "${path}"`, error)
 		}
 	}
 
@@ -271,7 +272,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 				})
 			}
 		} catch (error) {
-			console.error(`Failed to ensure directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to ensure directory "${path}"`)
 
 			throw error
 		}
@@ -296,7 +297,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 
 			return entries
 		} catch (error) {
-			console.error(`Failed to read directory entries of "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to read directory entries of "${path}"`)
 
 			throw error
 		}
@@ -314,7 +315,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 				create: true,
 			})
 		} catch (error) {
-			console.error(`Failed to make directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to make directory "${path}"`)
 
 			throw error
 		}
@@ -332,7 +333,7 @@ export class PWAFileSystem extends BaseFileSystem implements Disposable {
 				recursive: true,
 			})
 		} catch (error) {
-			console.error(`Failed to remove directory "${path}"`)
+			if (Settings.get('logFileSystemErrors')) console.error(`Failed to remove directory "${path}"`)
 
 			throw error
 		}
