@@ -152,8 +152,8 @@ async function handleJsonInstructions(filePath: string, fileType: any, json: any
 	let filePackPath: undefined | string = undefined
 	if (config) {
 		for (const [packId, packPath] of Object.entries(config.packs)) {
-			if (filePath.startsWith(packPath)) {
-				filePackPath = packPath
+			if (filePath.startsWith(join(projectPath, packPath))) {
+				filePackPath = join(projectPath, packPath)
 
 				break
 			}
@@ -190,8 +190,8 @@ async function handleScriptInstructions(path: string, fileType: any, text: strin
 	let filePackPath: undefined | string = undefined
 	if (config) {
 		for (const [packId, packPath] of Object.entries(config.packs)) {
-			if (path.startsWith(packPath)) {
-				filePackPath = packPath
+			if (path.startsWith(join(projectPath, packPath))) {
+				filePackPath = join(projectPath, packPath)
 
 				break
 			}
@@ -242,8 +242,8 @@ async function indexFile(path: string) {
 	let filePackPath: undefined | string = undefined
 	if (config) {
 		for (const [packId, packPath] of Object.entries(config.packs)) {
-			if (path.startsWith(packPath)) {
-				filePackPath = packPath
+			if (path.startsWith(join(projectPath, packPath))) {
+				filePackPath = join(projectPath, packPath)
 
 				break
 			}

@@ -587,6 +587,7 @@ export class SchemaData implements Disposable {
 							const paths = Object.values(ProjectManager.currentProject.indexerService.index)
 								.filter((entry) => entry.fileType === fileType)
 								.map((entry) => entry.packPath)
+								.filter((entry) => entry !== undefined)
 
 							return Promise.resolve(sort ? paths.toSorted() : paths)
 						},
