@@ -14,7 +14,10 @@ import * as vue from 'vue'
 export type ExtensionModuleBuilder = (extension: Extension) => TBaseModule
 
 class ExtensionRuntime extends BridgeRuntime {
-	constructor(public fileSystem: BaseFileSystem, modules?: [string, TBaseModule][]) {
+	constructor(
+		public fileSystem: BaseFileSystem,
+		modules?: [string, TBaseModule][]
+	) {
 		initRuntimes(wasmUrl)
 
 		super(modules ? [...modules, ['vue', vue]] : undefined)
@@ -34,6 +37,11 @@ class ExtensionRuntime extends BridgeRuntime {
 		this.moduleLoaders.set('.gif', async (path: string) => {
 			return new Module(await fileSystem.readFileDataUrl(path), {})
 		})
+	}
+
+	// support require
+	protected async runSrc(src: string, env: Record<string, any>) {
+		return await super.runSrc(src, { require: env.___require, ...env })
 	}
 
 	async readFile(filePath: string): Promise<File> {
