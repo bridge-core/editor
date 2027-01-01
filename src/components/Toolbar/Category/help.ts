@@ -42,7 +42,7 @@ export function setupHelpCategory(app: App) {
 	help.addItem(
 		app.actionManager.create({
 			name: 'actions.twitter.name',
-			icon: 'mdi-twitter',
+			icon: 'mdi-brand-x',
 			description: 'actions.twitter.description',
 			onTrigger: () =>
 				App.openUrl('https://twitter.com/bridgeIDE', undefined, true),

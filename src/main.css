@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Share brand icons missing from @mdi/font between Vuetify and Solid. */
+.mdi-brand-discord,
+.mdi-brand-x {
+	width: 1em;
+	height: 1em;
+	background-color: currentColor;
+}
+
+.mdi-brand-discord {
+	mask: url('./components/App/Icon/Discord.svg') center / 90% no-repeat;
+}
+
+.mdi-brand-x {
+	mask: url('./components/App/Icon/X.svg') center / 90% no-repeat;
+}
+
+@media (forced-colors: active) {
+	.mdi-brand-discord,
+	.mdi-brand-x {
+		/* Keep the mask visible when backgrounds are forced to Canvas. */
+		forced-color-adjust: none;
+		background-color: ButtonText;
+	}
+}

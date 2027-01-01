@@ -12,11 +12,11 @@ const AboutWindow = () => {
 			link: 'https://github.com/bridge-core/',
 		},
 		{
-			icon: 'mdi-twitter',
+			icon: 'mdi-brand-x',
 			link: 'https://twitter.com/bridgeIde',
 		},
 		{
-			icon: 'mdi-discord',
+			icon: 'mdi-brand-discord',
 			link: 'https://discord.gg/jj2PmqU',
 		},
 	]

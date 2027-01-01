@@ -16,13 +16,13 @@
 		<template #actions>
 			<v-spacer />
 			<v-btn color="#7289DA" @click="openDiscord">
-				<v-icon color="white">mdi-discord</v-icon>
+				<v-icon color="white">mdi-brand-discord</v-icon>
 				<span class="white--text">{{
 					t('windows.socials.discord')
 				}}</span>
 			</v-btn>
 			<v-btn color="#1DA1F2" @click="openTwitter">
-				<v-icon color="white">mdi-twitter</v-icon>
+				<v-icon color="white">mdi-brand-x</v-icon>
 				<span class="white--text">{{
 					t('windows.socials.twitter')
 				}}</span>
