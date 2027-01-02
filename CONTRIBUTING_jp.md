@@ -23,7 +23,7 @@ npm run build
 
 ## デスクトップ版(ネイティブビルド)
 
-bridge. v2のデスクトップ版ビルドには [Tauri](https://tauri.app/) を使用しています。 <br />
+bridge. v3のデスクトップ版ビルドには [Tauri](https://tauri.app/) を使用しています。 <br />
 開発モードでデスクトップアプリを実行したい場合は、[こちらの手順](https://tauri.app/v1/guides/getting-started/prerequisites) に従って環境構築を行ってください。その後、以下のコマンドを実行してTauri CLIをインストールします。
 
 ```bash
@@ -63,4 +63,4 @@ function doSomethingNow(par1, par2) {
 
 # Pull Requestの作成
 
-作業は必ず`dev`ブランチで行ってください。また、Pull Requestを送信する際は`dev`ブランチをベース（マージ先）として指定してください。
+Pull Requestは`main`ブランチをベースに作成してください。

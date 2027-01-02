@@ -11,7 +11,7 @@ to start the development environment and build versions of "bridge.".
 
 ### Native Builds
 
-We use [Tauri](https://tauri.app/) to build native versions of bridge. v2. If you want to run the native app in development mode, follow the steps described [here](https://tauri.app/v1/guides/getting-started/prerequisites). Afterwards, run `cargo install tauri-cli` to install the Tauri CLI.
+We use [Tauri](https://tauri.app/) to build native versions of bridge. v3. If you want to run the native app in development mode, follow the steps described [here](https://tauri.app/v1/guides/getting-started/prerequisites). Afterwards, run `cargo install tauri-cli` to install the Tauri CLI.
 You can now run `cargo tauri dev` to start the native app in development mode.
 
 ## Code Rules
@@ -42,4 +42,4 @@ function doSomethingNow(par1, par2) {
 
 ### Opening a Pull Request
 
-Please make sure that you have been working with the "dev" branch. Pull request should use the "dev" branch as their base.
+Pull requests should be based off of the `main` branch.
