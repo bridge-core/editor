@@ -751,6 +751,10 @@
 		"experimentalVoxelShapeFeatures": {
 			"name": "Voxel Shape Features",
 			"description": "Enables auto-completions for experimental voxel shape features."
+		},
+		"pointsOfInterest": {
+			"name": "Points of Interest",
+			"description": "Enables the creation of point of interest types and tags."
 		}
 	},
 	"windows": {
