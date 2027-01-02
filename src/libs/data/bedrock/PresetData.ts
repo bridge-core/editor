@@ -8,6 +8,26 @@ import { Data } from '@/libs/data/Data'
 import { Extensions } from '@/libs/extensions/Extensions'
 import { Disposable, disposeAll } from '@/libs/disposeable/Disposeable'
 
+function injectPresetJson(data: any, inject: string[] | undefined, models: Record<string, unknown>) {
+	if (!inject?.length) return data
+
+	const replace = (text: string) =>
+		text.replace(/\{\{([^{}]+)\}\}/g, (token, key) =>
+			inject.includes(key) && Object.hasOwn(models, key) ? String(models[key]) : token
+		)
+
+	// Presets can use placeholders in keys (e.g. animation names) as well as values.
+	function visit(value: any): any {
+		if (typeof value === 'string') return replace(value)
+		if (Array.isArray(value)) return value.map(visit)
+		if (value === null || typeof value !== 'object') return value
+
+		return Object.fromEntries(Object.entries(value).map(([key, child]) => [replace(key), visit(child)]))
+	}
+
+	return visit(data)
+}
+
 export class PresetData implements Disposable {
 	public presets: { [key: string]: any } = {}
 	public extensionPresets: { [key: string]: any } = {}
@@ -52,9 +72,7 @@ export class PresetData implements Disposable {
 
 	public async createPreset(presetPath: string, presetOptions: any) {
 		if (this.extensionPresets[presetPath]) {
-			this.createExtensionPreset(presetPath, presetOptions)
-
-			return
+			return this.createExtensionPreset(presetPath, presetOptions)
 		}
 
 		const project = ProjectManager.currentProject
@@ -97,7 +115,7 @@ export class PresetData implements Disposable {
 					script
 				)
 
-				module.exports({
+				await module.exports({
 					// We are just faking filehandles here since the file system doesn't necesarily use file handles
 					createFile: async (path: string, handle: any | string, options: any) => {
 						const packPath = project.packs[options.packPath] ?? project.path
@@ -111,7 +129,7 @@ export class PresetData implements Disposable {
 						const filePath = join(packPath, path)
 
 						await fileSystem.ensureDirectory(filePath)
-						await fileSystem.writeFileJson(filePath, data, true)
+						await fileSystem.writeFileJson(filePath, injectPresetJson(data, options.inject, presetOptions), true)
 					},
 					expandFile: async (path: string, data: any, options: any) => {
 						const packPath = project.packs[options.packPath] ?? project.path
@@ -258,7 +276,7 @@ export class PresetData implements Disposable {
 					script
 				)
 
-				module.exports({
+				await module.exports({
 					// We are just faking filehandles here since the file system doesn't necesarily use file handles
 					createFile: async (path: string, handle: any | string, options: any) => {
 						const packPath = project.packs[options.packPath] ?? project.path
@@ -272,7 +290,7 @@ export class PresetData implements Disposable {
 						const filePath = join(packPath, path)
 
 						await fileSystem.ensureDirectory(filePath)
-						await fileSystem.writeFileJson(filePath, data, true)
+						await fileSystem.writeFileJson(filePath, injectPresetJson(data, options.inject, presetOptions), true)
 					},
 					expandFile: async (path: string, data: any, options: any) => {
 						const packPath = project.packs[options.packPath] ?? project.path
